@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071310-550A-MaityFuruichiDuttaTsallisOrderingCase5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In each finite dimension $n$, let $\\rho,\\sigma\\in M_n(\\mathbb C)$ be positive definite matrices with $\\operatorname{Tr}\\rho=\\operatorname{Tr}\\sigma=1$ and $\\rho\\sigma\\ne\\sigma\\rho$. Take real parameters $\\alpha,r,z,q$ with $0\\le\\alpha<1$, $r\\ne 0$, $z>0$ and $q>1-\\alpha$. The two expressions compared in the paper for the Tsallis relative entropy $D_\\alpha(\\rho\\Vert\\sigma)=\\operatorname{Tr}(\\rho-\\rho^\\alpha\\sigma^{1-\\alpha})/(1-\\alpha)$ are defined below, with $\\ln_s(x)$ used for $s\\ne 0$ and $x>0$.\n\n$$\n\\ln_s(x)=\\frac{x^s-1}{s},\n\\qquad\nB_1(\\rho\\Vert\\sigma)=\n\\frac{1}{\\alpha-1}\\ln_r\\!\\left(\n\\operatorname{Tr}\\!\\left[\n\\left(\\sigma^{(1-\\alpha)/(2z)}\\rho^{\\alpha/z}\\sigma^{(1-\\alpha)/(2z)}\\right)^z\n\\right]\\right),\n$$\n$$\nB_2(\\rho\\Vert\\sigma)=\n-\\operatorname{Tr}\\!\\left[\n\\rho\\,\\ln_{1-\\alpha}\\!\\left(\n\\left(\\rho^{-q/2}\\sigma^q\\rho^{-q/2}\\right)^{1/q}\n\\right)\\right].\n$$\n\nDoes the following inequality hold for every such pair and all such parameters?\n\n$$\nB_1(\\rho\\Vert\\sigma)\\le B_2(\\rho\\Vert\\sigma).\n$$",
+          "title": "Maity–Furuichi–Dutta comparison of Tsallis bounds for noncommuting positive definite states (Case 5)",
+          "value": "The comparison asks whether the new Rényi-based expression is uniformly no larger than the Tsallis relative operator entropy bound on noncommuting full-rank quantum states."
+        },
+        "zh": {
+          "statement": "对每个有限维数 $n$，设 $\\rho,\\sigma\\in M_n(\\mathbb C)$ 为正定矩阵，满足 $\\operatorname{Tr}\\rho=\\operatorname{Tr}\\sigma=1$ 和 $\\rho\\sigma\\ne\\sigma\\rho$。取实参数 $\\alpha,r,z,q$，满足 $0\\le\\alpha<1$、$r\\ne 0$、$z>0$ 及 $q>1-\\alpha$。论文为比较 Tsallis 相对熵 $D_\\alpha(\\rho\\Vert\\sigma)=\\operatorname{Tr}(\\rho-\\rho^\\alpha\\sigma^{1-\\alpha})/(1-\\alpha)$ 的两个候选上界，定义了以下两个量，其中 $\\ln_s(x)$ 用于 $s\\ne 0$ 且 $x>0$。\n\n$$\n\\ln_s(x)=\\frac{x^s-1}{s},\n\\qquad\nB_1(\\rho\\Vert\\sigma)=\n\\frac{1}{\\alpha-1}\\ln_r\\!\\left(\n\\operatorname{Tr}\\!\\left[\n\\left(\\sigma^{(1-\\alpha)/(2z)}\\rho^{\\alpha/z}\\sigma^{(1-\\alpha)/(2z)}\\right)^z\n\\right]\\right),\n$$\n$$\nB_2(\\rho\\Vert\\sigma)=\n-\\operatorname{Tr}\\!\\left[\n\\rho\\,\\ln_{1-\\alpha}\\!\\left(\n\\left(\\rho^{-q/2}\\sigma^q\\rho^{-q/2}\\right)^{1/q}\n\\right)\\right].\n$$\n\n以下不等式对所有满足上述条件的矩阵对和参数都成立吗？\n\n$$\nB_1(\\rho\\Vert\\sigma)\\le B_2(\\rho\\Vert\\sigma).\n$$",
+          "title": "Maity–Furuichi–Dutta 关于不对易正定量子态的 Tsallis 相对熵上界比较（Case 5）",
+          "value": "本题检验对不对易的满秩量子态，新的 Rényi 型表达式是否始终小于或等于由 Tsallis 相对算子熵给出的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Srikrishna Maity",
+          "Shigeru Furuichi",
+          "Supriyo Dutta"
+        ],
+        "locator": "§4, Case 5, p. 12, opening numerical observation for two density operators. The noncommutation hypothesis and the inequalities 0 ≤ α < 1 and q > 1 − α appear in the Introduction, p. 2, Eqs. (8)–(9). The target is the second inequality in Eq. (9). Figure 2 on p. 13 illustrates the comparison.",
+        "path": "README.md",
+        "prior_credit": "Maity, Furuichi and Dutta proposed the comparison on numerical grounds in arXiv:2607.01805v1. The fixed TrureTuring formalization establishes B₂ < B₁ at an admissible positive definite qubit pair with α = r = 1/2, z = 2 and q = 1.",
+        "revision": "2cefdbedb0d65e4b596dc95b3525a4c266a19fb4",
+        "sha256": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c"
+      },
+      "state": "preparing",
+      "target_digest": "1b6ff289916954804aefa9b4f7773de14ebd6e087efcc3685e7304d11b9506e7"
+    }
+  }
 }
