@@ -24,6 +24,30 @@
           "value": "本题检验对不对易的满秩量子态，新的 Rényi 型表达式是否始终小于或等于由 Tsallis 相对算子熵给出的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes dimension zero, and noncommutation excludes dimension one. Alpha zero is included. Alpha one, r zero, z zero and q equal to 1 - alpha are excluded.",
+        "correspondence": {
+          "conclusion": "The proposition asserts that B1 is at most B2 at every admissible instance, the second comparison in Eq. (9).",
+          "correspondence": "The frozen Lean file expresses each state hypothesis and parameter bound explicitly and uses the same scalar functions, matrix factors, and operations as the manuscript.",
+          "definitions": "Definitions 1 and 2 give the scalar deformed logarithm and B1. Equations (8) and (47) give B2, and Eq. (6) gives the contextual Tsallis entropy.",
+          "hypotheses": "The matrices are complex, positive definite, trace one and noncommuting. The real parameters satisfy 0 ≤ alpha < 1, r ≠ 0, z > 0 and q > 1 - alpha.",
+          "reviewer": "site-review-pWzyyFRx6I-KdVniwk2TUBUVEvM5dPnNMlRbC4Qk_ks",
+          "scope": "The title registers the full-rank noncommuting part of the trace-one comparison. Section 4 treats other traces and commuting pairs separately. The conclusion and Figure 2 repeat the Case 5 ordering.",
+          "source_statement": "The manuscript registers the comparison reported in Section 4 Case 5, page 12, with the noncommuting setting and direction from Eqs. (8)–(9) on page 2."
+        },
+        "dependencies": "Mathlib supplies the matrix and continuous functional calculus definitions. The fixed upstream module supplies the proof lemmas used by the proposed disproof.",
+        "domains": "The matrix size is finite, both matrices are complex, and all four parameters are real. Spectral functions act on strictly positive inputs.",
+        "evidence": {
+          "audit_sha256": "9fc28aa2b8e94d5f3fb99c75b36d9c971fdb7bd4e7062e7072181c20619c627f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc0885a07290cb04fbd27c97c5c28e71198672f5da7bc462b90cbde2639b4908"
+        },
+        "nonvacuity": "The fixed TrureTuring witness is positive definite and noncommuting in dimension two with both traces one, alpha = r = 1/2, z = 2 and q = 1.",
+        "preparer": "site-publication-2cefdbedb0d65e4b596dc95b3525a4c266a19fb4",
+        "reviewer": "site-review-pWzyyFRx6I-KdVniwk2TUBUVEvM5dPnNMlRbC4Qk_ks",
+        "source_sha256": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c",
+        "target_digest": "1b6ff289916954804aefa9b4f7773de14ebd6e087efcc3685e7304d11b9506e7"
+      },
       "source": {
         "authors": [
           "Srikrishna Maity",
@@ -36,7 +60,7 @@
         "revision": "2cefdbedb0d65e4b596dc95b3525a4c266a19fb4",
         "sha256": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b6ff289916954804aefa9b4f7773de14ebd6e087efcc3685e7304d11b9506e7"
     }
   }
