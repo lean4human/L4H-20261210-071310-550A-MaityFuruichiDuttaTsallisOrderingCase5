@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Trace one excludes dimension zero. In dimension one all scalar matrices commute.",
+      "clause": "matrix-domain",
+      "conclusion": "The comparison is asserted for every admissible pair in each finite dimension.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ is the algebra of complex n-by-n matrices. PosDef expresses positive definiteness.",
+      "dependencies": "Mathlib supplies the complex matrix types and the PosDef predicate used in the target.",
+      "hypotheses": "Positive definiteness is imposed on rho and sigma individually, so both have full support.",
+      "nonvacuity": "The fixed upstream pair_states supplies positive definite matrices in dimension two.",
+      "quantifiers": "Lean universally quantifies the dimension and the two matrices over the same index type Fin n.",
+      "scope_and_credit": "Definition 2 on page 2 describes a support-inclusion domain. The full-rank restriction for Case 5 is stated in the manuscript title and opening sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trace below one belongs to another case in Section 4. Commuting operators are treated in Theorem 2.",
+      "clause": "state-hypotheses",
+      "conclusion": "Under these state hypotheses the conclusion compares the two expressions on density matrices.",
+      "definitions": "The traces are ordinary matrix traces. The commuting test compares the two ordinary matrix products.",
+      "dependencies": "The state conditions use Mathlib matrix trace and multiplication and ordinary equality of matrices.",
+      "hypotheses": "Each matrix is positive definite with trace one, and the two matrices must be noncommuting.",
+      "nonvacuity": "The fixed declaration pair_states includes the two trace equalities and the inequality of the matrix products.",
+      "quantifiers": "For each pair the comparison requires both trace equations and the inequality of the two ordered products.",
+      "scope_and_credit": "Section 4 Case 5 supplies the two trace-one conditions, and the Introduction specifies noncommutation for Eq. (9).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Alpha zero is included and alpha one is excluded. The hypotheses exclude zero denominators in the literal formulas.",
+      "clause": "parameter-range",
+      "conclusion": "Every admissible tuple is passed to the expressions, with alpha, r and z used in B1 and alpha and q used in B2.",
+      "definitions": "The strict Lean inequality 1 - α < q expresses the manuscript’s q > 1 - α.",
+      "dependencies": "The bounds and exponents use the order and real arithmetic supplied by Mathlib.",
+      "hypotheses": "Alpha satisfies 0 ≤ alpha < 1, r is nonzero, z is positive and q is above 1 - alpha.",
+      "nonvacuity": "The tuple alpha = r = 1/2, z = 2 and q = 1 satisfies all five parameter conditions.",
+      "quantifiers": "All four parameters alpha, r, z and q range universally over the reals after the state hypotheses.",
+      "scope_and_credit": "The Introduction gives the alpha and q conditions. Definitions 1 and 2 supply the restrictions on r and z.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 1 prints x ≥ 0. Strictly positive inputs suffice on the full-rank comparison domain.",
+      "clause": "deformed-logarithm",
+      "conclusion": "The same scalar deformation appears in B1 through evaluation and in B2 through spectral functional calculus.",
+      "definitions": "The expression (x ^ r - 1) / r implements the displayed formula, with r used as the generic index s.",
+      "dependencies": "The scalar helper needs Mathlib real power and division. B2 applies its scalar function by cfc.",
+      "hypotheses": "The B1 logarithm uses r ≠ 0 and the B2 logarithm uses 1 - alpha > 0. The relevant inputs are strictly positive.",
+      "nonvacuity": "At the admissible qubit witness both applications use the nonzero deformation index one half.",
+      "quantifiers": "The helper is generic in its two real arguments. The comparison specializes the index to r and 1 - alpha.",
+      "scope_and_credit": "Definition 1 on page 2 supplies the formula and the manuscript uses s for its generic deformation index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At alpha zero the rho power is its zeroth power on the positive spectrum. The limit at alpha one is outside the domain.",
+      "clause": "first-expression",
+      "conclusion": "This real quantity is the left side of the second inequality in Eq. (9), which is the requested comparison.",
+      "definitions": "The sigma powers with exponent (1 - alpha)/(2z) surround the rho power with exponent alpha/z. The whole sandwich is raised to z before its real trace enters lnr r with prefactor 1/(alpha - 1).",
+      "dependencies": "The expression uses continuous functional calculus, matrix multiplication, Matrix.trace, Complex.re and the lnr helper.",
+      "hypotheses": "Positive definiteness and z > 0 give meaningful powers. Alpha below one and nonzero r keep the scalar denominators nonzero.",
+      "nonvacuity": "B1_gt gives a value strictly greater than two fifths at the fixed admissible qubit pair.",
+      "quantifiers": "B1 is defined in each finite dimension for the given matrices and the parameters alpha, r and z.",
+      "scope_and_credit": "Definition 2 on page 2 defines the deformed Rényi expression. Equations (8) and (47) identify it as B1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent -q/2 applies separately to the two rho factors, and 1/q applies to the whole sandwich.",
+      "clause": "second-expression",
+      "conclusion": "The negative weighted trace is the right side of the comparison in the frozen manuscript.",
+      "definitions": "Lean forms the rho inverse powers around sigma^q, applies power 1/q and then the logarithm at index 1 - alpha. It multiplies by rho on the left and negates the real trace.",
+      "dependencies": "The powers and logarithm use Mathlib continuous functional calculus. The matrix trace is taken after the rho multiplication.",
+      "hypotheses": "Positive definiteness makes the inverse powers ordinary spectral powers. The strict bound q > 1 - alpha > 0 covers both q and the logarithm index.",
+      "nonvacuity": "B2_lt places the right side below two fifths at the same admissible point used by B1_gt.",
+      "quantifiers": "B2 is defined in each finite dimension for the same pair of matrices and the real parameters alpha and q.",
+      "scope_and_credit": "Equations (8) and (47) display this B2. Equation (46) credits earlier work for the individual bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the positive spectra of these matrices occur, so the result concerns the full-rank scope stated in the title.",
+      "clause": "functional-calculus-and-traces",
+      "conclusion": "The real part of the trace preserves each comparison value. The B2 trace is real by cyclicity for a product of two Hermitian factors.",
+      "definitions": "The powered sandwiches are positive definite. B1 feeds a positive real trace to lnr, and B2 applies lnr to the positive spectrum of its powered sandwich.",
+      "dependencies": "Mathlib cfc represents spectral functions on self-adjoint complex matrices. Complex.re gives the real trace values.",
+      "hypotheses": "Both states have full support, and positive definiteness makes the inverse power of rho well-defined.",
+      "nonvacuity": "The two-dimensional pair certified by pair_states meets the hypotheses for these spectral operations.",
+      "quantifiers": "The functional calculus interpretation applies to both expressions at each admissible matrix pair and tuple.",
+      "scope_and_credit": "Definition 2 supplies the support inclusion and the inverse power in Eq. (8) explains the full-rank restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality satisfies the weak inequality. One admissible tuple with a strict reversal suffices for the negation.",
+      "clause": "universal-ordering",
+      "conclusion": "The final Lean line places B1 on the left of ≤ and B2 on the right. A proof of its negation gives a negative answer to the stated question.",
+      "definitions": "B1 and B2 are the frozen definitions. The displayed D_alpha from Eq. (6) is the contextual Tsallis entropy.",
+      "dependencies": "The target uses its own definitions of B1 and B2. The proposed proof cites pair_states, B1_gt and B2_lt from TrureTuring.",
+      "hypotheses": "Only the state and parameter hypotheses constrain the comparison. Individual upper-bound properties are contextual claims.",
+      "nonvacuity": "The fixed declarations certify B2 < 2/5 < B1 at the qubit tuple satisfying all target assumptions.",
+      "quantifiers": "The inequality is universal over the dimensions, states and real parameters quantified under the preceding hypotheses.",
+      "scope_and_credit": "Maity, Furuichi and Dutta reported the ordering numerically in Case 5. The fixed TrureTuring result refutes the chain through the inequality registered here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc0885a07290cb04fbd27c97c5c28e71198672f5da7bc462b90cbde2639b4908",
+  "repository": "lean4human/L4H-20261210-071310-550A-MaityFuruichiDuttaTsallisOrderingCase5",
+  "reviewer_operation": "site-review-pWzyyFRx6I-KdVniwk2TUBUVEvM5dPnNMlRbC4Qk_ks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover quantified dimensions, states and real parameters, both exact comparison expressions, and the direction of the proposed order. They account for the scalar logarithm, spectral powers, matrix domains, and the real trace convention in the frozen README. Equation (6) identifies the contextual Tsallis entropy. The proof obligation is the second inequality of Eq. (9) in the full-rank scope of Case 5.",
+  "source_digest": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c",
+  "target_id": "proposition"
+}

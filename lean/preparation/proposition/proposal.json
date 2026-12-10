@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In each finite dimension $n$, let $\\rho,\\sigma\\in M_n(\\mathbb C)$ be positive definite matrices",
+      "id": "matrix-domain",
+      "lean_fragment": "∀ n : ℕ, ∀ ρ σ : Matrix (Fin n) (Fin n) ℂ,\n    ρ.PosDef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 → ρ * σ ≠ σ * ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\operatorname{Tr}\\rho=\\operatorname{Tr}\\sigma=1$ and $\\rho\\sigma\\ne\\sigma\\rho$.",
+      "id": "state-hypotheses",
+      "lean_fragment": "ρ.PosDef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 → ρ * σ ≠ σ * ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take real parameters $\\alpha,r,z,q$ with $0\\le\\alpha<1$, $r\\ne 0$, $z>0$ and $q>1-\\alpha$.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ α r z q : ℝ, 0 ≤ α → α < 1 → r ≠ 0 → 0 < z → 1 - α < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\ln_s(x)=\\frac{x^s-1}{s},\n\\qquad",
+      "id": "deformed-logarithm",
+      "lean_fragment": "noncomputable def MaityFuruichiDuttaTsallis.lnr (r x : ℝ) : ℝ :=\n  (x ^ r - 1) / r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_1(\\rho\\Vert\\sigma)=\n\\frac{1}{\\alpha-1}\\ln_r\\!\\left(\n\\operatorname{Tr}\\!\\left[\n\\left(\\sigma^{(1-\\alpha)/(2z)}\\rho^{\\alpha/z}\\sigma^{(1-\\alpha)/(2z)}\\right)^z\n\\right]\\right),",
+      "id": "first-expression",
+      "lean_fragment": "noncomputable def MaityFuruichiDuttaTsallis.B1 {n : ℕ} (α r z : ℝ)\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  1 / (α - 1) * MaityFuruichiDuttaTsallis.lnr r\n    (Matrix.trace (cfc (fun x : ℝ => x ^ z)\n      (cfc (fun x : ℝ => x ^ ((1 - α) / (2 * z))) σ * cfc (fun x : ℝ => x ^ (α / z)) ρ *\n        cfc (fun x : ℝ => x ^ ((1 - α) / (2 * z))) σ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_2(\\rho\\Vert\\sigma)=\n-\\operatorname{Tr}\\!\\left[\n\\rho\\,\\ln_{1-\\alpha}\\!\\left(\n\\left(\\rho^{-q/2}\\sigma^q\\rho^{-q/2}\\right)^{1/q}\n\\right)\\right].",
+      "id": "second-expression",
+      "lean_fragment": "noncomputable def MaityFuruichiDuttaTsallis.B2 {n : ℕ} (α q : ℝ)\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (ρ * cfc (fun x : ℝ => MaityFuruichiDuttaTsallis.lnr (1 - α) x)\n    (cfc (fun x : ℝ => x ^ (1 / q))\n      (cfc (fun x : ℝ => x ^ (-(q / 2))) ρ * cfc (fun x : ℝ => x ^ q) σ *\n        cfc (fun x : ℝ => x ^ (-(q / 2))) ρ)))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Real powers and $\\ln_s$ on positive definite matrices use spectral functional calculus. Positive definiteness makes $\\rho^{-q/2}$ well-defined and ensures the support inclusion in Definition 2. All trace expressions in the statement are real. Lean takes the real part of each complex trace used in the comparison.",
+      "id": "functional-calculus-and-traces",
+      "lean_fragment": "noncomputable def MaityFuruichiDuttaTsallis.B1 {n : ℕ} (α r z : ℝ)\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  1 / (α - 1) * MaityFuruichiDuttaTsallis.lnr r\n    (Matrix.trace (cfc (fun x : ℝ => x ^ z)\n      (cfc (fun x : ℝ => x ^ ((1 - α) / (2 * z))) σ * cfc (fun x : ℝ => x ^ (α / z)) ρ *\n        cfc (fun x : ℝ => x ^ ((1 - α) / (2 * z))) σ))).re\n\nnoncomputable def MaityFuruichiDuttaTsallis.B2 {n : ℕ} (α q : ℝ)\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (ρ * cfc (fun x : ℝ => MaityFuruichiDuttaTsallis.lnr (1 - α) x)\n    (cfc (fun x : ℝ => x ^ (1 / q))\n      (cfc (fun x : ℝ => x ^ (-(q / 2))) ρ * cfc (fun x : ℝ => x ^ q) σ *\n        cfc (fun x : ℝ => x ^ (-(q / 2))) ρ)))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every such pair and all such parameters?\n\n$$\nB_1(\\rho\\Vert\\sigma)\\le B_2(\\rho\\Vert\\sigma).\n$$",
+      "id": "universal-ordering",
+      "lean_fragment": "MaityFuruichiDuttaTsallis.B1 α r z ρ σ ≤ MaityFuruichiDuttaTsallis.B2 α q ρ σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2cefdbedb0d65e4b596dc95b3525a4c266a19fb4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition isolates the second inequality in Eq. (9) for positive definite trace-one complex matrices. A certified strict reversal in dimension two settles that comparison negatively.",
+      "credit": "Srikrishna Maity, Shigeru Furuichi and Supriyo Dutta report the numerical comparison in arXiv:2607.01805v1. The fixed TrureTuring module supplies the formal counterexample.",
+      "motivation": "Case 5 asks whether the Rényi-based expression is at most the bound from Tsallis relative operator entropy for noncommuting, full-rank density states.",
+      "statement": "In each finite dimension $n$, let $\\rho,\\sigma\\in M_n(\\mathbb C)$ be positive definite matrices with $\\operatorname{Tr}\\rho=\\operatorname{Tr}\\sigma=1$ and $\\rho\\sigma\\ne\\sigma\\rho$. Take real parameters $\\alpha,r,z,q$ with $0\\le\\alpha<1$, $r\\ne 0$, $z>0$ and $q>1-\\alpha$. The two expressions compared in the paper for the Tsallis relative entropy $D_\\alpha(\\rho\\Vert\\sigma)=\\operatorname{Tr}(\\rho-\\rho^\\alpha\\sigma^{1-\\alpha})/(1-\\alpha)$ are defined below, with $\\ln_s(x)$ used for $s\\ne 0$ and $x>0$.\n\n$$\n\\ln_s(x)=\\frac{x^s-1}{s},\n\\qquad\nB_1(\\rho\\Vert\\sigma)=\n\\frac{1}{\\alpha-1}\\ln_r\\!\\left(\n\\operatorname{Tr}\\!\\left[\n\\left(\\sigma^{(1-\\alpha)/(2z)}\\rho^{\\alpha/z}\\sigma^{(1-\\alpha)/(2z)}\\right)^z\n\\right]\\right),\n$$\n$$\nB_2(\\rho\\Vert\\sigma)=\n-\\operatorname{Tr}\\!\\left[\n\\rho\\,\\ln_{1-\\alpha}\\!\\left(\n\\left(\\rho^{-q/2}\\sigma^q\\rho^{-q/2}\\right)^{1/q}\n\\right)\\right].\n$$\n\nDoes the following inequality hold for every such pair and all such parameters?\n\n$$\nB_1(\\rho\\Vert\\sigma)\\le B_2(\\rho\\Vert\\sigma).\n$$",
+      "title": "Maity–Furuichi–Dutta comparison of Tsallis bounds for noncommuting positive definite states (Case 5)"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化式（9）的第二段，量化有限维正定迹一矩阵对及规定的实参数。一个满足这些条件的二维严格反序即可否证该比较。",
+      "credit": "Srikrishna Maity、Shigeru Furuichi 和 Supriyo Dutta 在 arXiv:2607.01805v1 报告数值观察。固定 TrureTuring 模块提供形式化反例。",
+      "motivation": "Case 5 比较两个 Tsallis 相对熵上界表达式，考察新的 Rényi 型表达式对不对易满秩量子态是否总是更紧。",
+      "statement": "对每个有限维数 $n$，设 $\\rho,\\sigma\\in M_n(\\mathbb C)$ 为正定矩阵，满足 $\\operatorname{Tr}\\rho=\\operatorname{Tr}\\sigma=1$ 和 $\\rho\\sigma\\ne\\sigma\\rho$。取实参数 $\\alpha,r,z,q$，满足 $0\\le\\alpha<1$、$r\\ne 0$、$z>0$ 及 $q>1-\\alpha$。论文为比较 Tsallis 相对熵 $D_\\alpha(\\rho\\Vert\\sigma)=\\operatorname{Tr}(\\rho-\\rho^\\alpha\\sigma^{1-\\alpha})/(1-\\alpha)$ 的两个候选上界，定义了以下两个量，其中 $\\ln_s(x)$ 用于 $s\\ne 0$ 且 $x>0$。\n\n$$\n\\ln_s(x)=\\frac{x^s-1}{s},\n\\qquad\nB_1(\\rho\\Vert\\sigma)=\n\\frac{1}{\\alpha-1}\\ln_r\\!\\left(\n\\operatorname{Tr}\\!\\left[\n\\left(\\sigma^{(1-\\alpha)/(2z)}\\rho^{\\alpha/z}\\sigma^{(1-\\alpha)/(2z)}\\right)^z\n\\right]\\right),\n$$\n$$\nB_2(\\rho\\Vert\\sigma)=\n-\\operatorname{Tr}\\!\\left[\n\\rho\\,\\ln_{1-\\alpha}\\!\\left(\n\\left(\\rho^{-q/2}\\sigma^q\\rho^{-q/2}\\right)^{1/q}\n\\right)\\right].\n$$\n\n以下不等式对所有满足上述条件的矩阵对和参数都成立吗？\n\n$$\nB_1(\\rho\\Vert\\sigma)\\le B_2(\\rho\\Vert\\sigma).\n$$",
+      "title": "Maity–Furuichi–Dutta 关于不对易正定量子态的 Tsallis 相对熵上界比较（Case 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071310-550A-MaityFuruichiDuttaTsallisOrderingCase5",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes dimension zero, and noncommutation excludes dimension one. Alpha zero is included. Alpha one, r zero, z zero and q equal to 1 - alpha are excluded.",
+    "correspondence": {
+      "conclusion": "The proposition asserts that B1 is at most B2 at every admissible instance, the second comparison in Eq. (9).",
+      "correspondence": "The frozen Lean file expresses each state hypothesis and parameter bound explicitly and uses the same scalar functions, matrix factors, and operations as the manuscript.",
+      "definitions": "Definitions 1 and 2 give the scalar deformed logarithm and B1. Equations (8) and (47) give B2, and Eq. (6) gives the contextual Tsallis entropy.",
+      "hypotheses": "The matrices are complex, positive definite, trace one and noncommuting. The real parameters satisfy 0 ≤ alpha < 1, r ≠ 0, z > 0 and q > 1 - alpha.",
+      "reviewer": "site-review-pWzyyFRx6I-KdVniwk2TUBUVEvM5dPnNMlRbC4Qk_ks",
+      "scope": "The title registers the full-rank noncommuting part of the trace-one comparison. Section 4 treats other traces and commuting pairs separately. The conclusion and Figure 2 repeat the Case 5 ordering.",
+      "source_statement": "The manuscript registers the comparison reported in Section 4 Case 5, page 12, with the noncommuting setting and direction from Eqs. (8)–(9) on page 2."
+    },
+    "dependencies": "Mathlib supplies the matrix and continuous functional calculus definitions. The fixed upstream module supplies the proof lemmas used by the proposed disproof.",
+    "domains": "The matrix size is finite, both matrices are complex, and all four parameters are real. Spectral functions act on strictly positive inputs.",
+    "nonvacuity": "The fixed TrureTuring witness is positive definite and noncommuting in dimension two with both traces one, alpha = r = 1/2, z = 2 and q = 1.",
+    "preparer": "site-publication-2cefdbedb0d65e4b596dc95b3525a4c266a19fb4",
+    "reviewer": "site-review-pWzyyFRx6I-KdVniwk2TUBUVEvM5dPnNMlRbC4Qk_ks",
+    "source_sha256": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c",
+    "target_digest": "1b6ff289916954804aefa9b4f7773de14ebd6e087efcc3685e7304d11b9506e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Srikrishna Maity",
+      "Shigeru Furuichi",
+      "Supriyo Dutta"
+    ],
+    "locator": "§4, Case 5, p. 12, opening numerical observation for two density operators. The noncommutation hypothesis and the inequalities 0 ≤ α < 1 and q > 1 − α appear in the Introduction, p. 2, Eqs. (8)–(9). The target is the second inequality in Eq. (9). Figure 2 on p. 13 illustrates the comparison.",
+    "path": "README.md",
+    "prior_credit": "Maity, Furuichi and Dutta proposed the comparison on numerical grounds in arXiv:2607.01805v1. The fixed TrureTuring formalization establishes B₂ < B₁ at an admissible positive definite qubit pair with α = r = 1/2, z = 2 and q = 1.",
+    "revision": "2cefdbedb0d65e4b596dc95b3525a4c266a19fb4",
+    "sha256": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c"
+  },
+  "source_digest": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c",
+  "sources": {
+    "README.md": {
+      "sha256": "57e957538fb6802e7e4181e9d02d4f8e1f234cdc88b997ec189f7d97fe3e5f1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\nnoncomputable def MaityFuruichiDuttaTsallis.lnr (r x : ℝ) : ℝ :=\n  (x ^ r - 1) / r\n\nnoncomputable def MaityFuruichiDuttaTsallis.B1 {n : ℕ} (α r z : ℝ)\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  1 / (α - 1) * MaityFuruichiDuttaTsallis.lnr r\n    (Matrix.trace (cfc (fun x : ℝ => x ^ z)\n      (cfc (fun x : ℝ => x ^ ((1 - α) / (2 * z))) σ * cfc (fun x : ℝ => x ^ (α / z)) ρ *\n        cfc (fun x : ℝ => x ^ ((1 - α) / (2 * z))) σ))).re\n\nnoncomputable def MaityFuruichiDuttaTsallis.B2 {n : ℕ} (α q : ℝ)\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  -(Matrix.trace (ρ * cfc (fun x : ℝ => MaityFuruichiDuttaTsallis.lnr (1 - α) x)\n    (cfc (fun x : ℝ => x ^ (1 / q))\n      (cfc (fun x : ℝ => x ^ (-(q / 2))) ρ * cfc (fun x : ℝ => x ^ q) σ *\n        cfc (fun x : ℝ => x ^ (-(q / 2))) ρ)))).re\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ ρ σ : Matrix (Fin n) (Fin n) ℂ,\n    ρ.PosDef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 → ρ * σ ≠ σ * ρ →\n    ∀ α r z q : ℝ, 0 ≤ α → α < 1 → r ≠ 0 → 0 < z → 1 - α < q →\n      MaityFuruichiDuttaTsallis.B1 α r z ρ σ ≤ MaityFuruichiDuttaTsallis.B2 α q ρ σ\n",
+    "state": "preparing",
+    "target_digest": "1b6ff289916954804aefa9b4f7773de14ebd6e087efcc3685e7304d11b9506e7"
+  },
+  "target_id": "proposition"
+}
